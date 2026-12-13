@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Mail, MapPin, Phone, Workflow } from "lucide-react";
 import { ContactForm } from "@/components/ContactForm";
 import { COMPANY_EMAIL } from "@/constants/site";
-import { getAITrainingData, getClientsData, getContactData } from "@/lib/data-loader";
+import { getClientsData, getContactData } from "@/lib/data-loader";
 
 export const metadata: Metadata = {
   title: "Contact Us",
@@ -25,13 +25,10 @@ export const metadata: Metadata = {
 };
 
 export default async function Contact() {
-  const [data, clients, training] = await Promise.all([
+  const [data, clients] = await Promise.all([
     getContactData(),
     getClientsData(),
-    getAITrainingData(),
   ]);
-
-  const mentor = training.mentor;
 
   const expectations = [
     {
@@ -116,57 +113,6 @@ export default async function Contact() {
               fields={data.form.fields}
               submitBtn={data.form.submitBtn}
             />
-          </div>
-        </div>
-      </section>
-
-      <section className="site-shell site-section pt-8">
-        <div className="grid gap-8 rounded-[2rem] border border-white/75 bg-white/88 p-5 shadow-[0_18px_50px_-32px_rgba(15,23,42,0.22)] sm:p-6 lg:grid-cols-[0.88fr_1.12fr] lg:items-center lg:gap-12 lg:p-8">
-          <div>
-            <span className="section-badge">
-              <Phone className="h-3.5 w-3.5" />
-              Direct contact
-            </span>
-            <h2 className="section-title mt-5 text-balance">Talk directly with {mentor.name}.</h2>
-            <p className="mt-3 text-sm font-medium uppercase tracking-[0.16em] text-slate-400">{mentor.role}</p>
-            <p className="mt-6 max-w-2xl text-base leading-8 text-slate-600">{mentor.description}</p>
-
-            <div className="mt-8 grid gap-4 sm:max-w-xl">
-              <a
-                href={`mailto:${mentor.email}`}
-                className="flex items-center gap-4 rounded-[1.35rem] border border-slate-100 bg-[#f6f9ff] px-4 py-4 text-slate-800 shadow-soft transition-colors hover:border-blue-200 hover:bg-[#edf4ff]"
-              >
-                <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-white text-blue-600 shadow-soft">
-                  <Mail className="h-5 w-5" />
-                </span>
-                <div>
-                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-slate-400">Email</p>
-                  <p className="mt-1 text-base font-medium text-slate-950">{mentor.email}</p>
-                </div>
-              </a>
-
-              <a
-                href={`tel:${mentor.phone.replace(/[^0-9+]/g, "")}`}
-                className="flex items-center gap-4 rounded-[1.35rem] border border-slate-100 bg-[#f6f9ff] px-4 py-4 text-slate-800 shadow-soft transition-colors hover:border-blue-200 hover:bg-[#edf4ff]"
-              >
-                <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-white text-blue-600 shadow-soft">
-                  <Phone className="h-5 w-5" />
-                </span>
-                <div>
-                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-slate-400">Phone</p>
-                  <p className="mt-1 text-base font-medium text-slate-950">{mentor.phone}</p>
-                </div>
-              </a>
-            </div>
-
-            <div className="mt-8 flex flex-wrap gap-3">
-              <a href={`mailto:${mentor.email}`} className="site-button px-5 py-3">
-                Email Gokul Mahakul
-              </a>
-              <a href={`tel:${mentor.phone.replace(/[^0-9+]/g, "")}`} className="site-button-secondary px-5 py-3">
-                Call now
-              </a>
-            </div>
           </div>
         </div>
       </section>
