@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Image from "next/image";
 import { Mail, MapPin, Phone, Workflow } from "lucide-react";
 import { ContactForm } from "@/components/ContactForm";
 import { COMPANY_EMAIL } from "@/constants/site";
@@ -123,16 +122,6 @@ export default async function Contact() {
 
       <section className="site-shell site-section pt-8">
         <div className="grid gap-8 rounded-[2rem] border border-white/75 bg-white/88 p-5 shadow-[0_18px_50px_-32px_rgba(15,23,42,0.22)] sm:p-6 lg:grid-cols-[0.88fr_1.12fr] lg:items-center lg:gap-12 lg:p-8">
-          <div className="relative aspect-[4/5] overflow-hidden rounded-[1.75rem] bg-slate-100 shadow-soft sm:max-w-[360px]">
-            <Image
-              src={mentor.image}
-              alt={mentor.name}
-              fill
-              className="object-cover"
-              sizes="(max-width: 1024px) 100vw, 360px"
-            />
-          </div>
-
           <div>
             <span className="section-badge">
               <Phone className="h-3.5 w-3.5" />
