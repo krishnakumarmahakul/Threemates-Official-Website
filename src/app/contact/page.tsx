@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Mail, MapPin, Phone, Workflow } from "lucide-react";
+import Image from "next/image";
+import { Linkedin, Mail, MapPin, Phone, Workflow } from "lucide-react";
 import { ContactForm } from "@/components/ContactForm";
 import { COMPANY_EMAIL } from "@/constants/site";
 import { getClientsData, getContactData } from "@/lib/data-loader";
@@ -102,6 +103,32 @@ export default async function Contact() {
                         </span>
                         <p className="text-base leading-8 text-slate-600">{data.info.address2}</p>
                       </div>
+                    </div>
+
+                    <div className="mt-8 flex items-center gap-4 rounded-[1.5rem] border border-white/80 bg-white/75 p-4 shadow-soft backdrop-blur-sm">
+                      <div className="relative h-16 w-16 flex-shrink-0 overflow-hidden rounded-2xl bg-slate-100 ring-4 ring-white">
+                        <Image
+                          src="/images/team/kartik-patel.png"
+                          alt="Kartik Patel"
+                          fill
+                          sizes="64px"
+                          className="object-cover"
+                        />
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <p className="text-xs uppercase tracking-[0.16em] text-slate-400">Connect with us</p>
+                        <p className="mt-1 text-lg font-semibold tracking-[-0.03em] text-slate-950">Kartik Patel</p>
+                        <p className="text-sm text-slate-500">Threemates team</p>
+                      </div>
+                      <a
+                        href="https://www.linkedin.com/in/kartikpatel19/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="Visit Kartik Patel on LinkedIn"
+                        className="inline-flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-[#0a66c2] text-white transition-transform hover:-translate-y-0.5 hover:bg-[#0959a8]"
+                      >
+                        <Linkedin className="h-4 w-4" />
+                      </a>
                     </div>
                   </div>
                 </div>
